@@ -1,0 +1,12 @@
+{
+  "name": "비 갠 저녁",
+  "color": {
+    "background": "#e8ecea",
+    "surface": "#f6f8f6",
+    "text": "#1b2a2e",
+    "accent": "#1f5f66",
+    "accentText": "#ffffff"
+  },
+  "radius": { "control": 10, "bubble": 16, "card": 4 },
+  "space": 8
+}

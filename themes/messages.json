@@ -1,0 +1,14 @@
+{
+  "name": "살구",
+  "color": {
+    "background": "#fff6ea",
+    "surface": "#ffffff",
+    "text": "#33241a",
+    "accent": "#b8441f",
+    "accentText": "#ffffff",
+    "bubble": "#ffd9b0",
+    "bubbleText": "#33241a"
+  },
+  "radius": { "control": 14, "bubble": 20, "card": 10 },
+  "space": 9
+}

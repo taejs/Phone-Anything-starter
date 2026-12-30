@@ -1,0 +1,46 @@
+# 글 파일을 고칠 때마다 이야기를 검사하고 GitHub Pages에 올립니다. 이 파일은 고치지 않아도 됩니다.
+# Checks the story and publishes it to GitHub Pages every time you change a file. You do not need to edit this file.
+name: publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+env:
+  LOREPHONE: npx --yes --allow-git=root github:taejs/lorephone
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check the story / 글 파일 검사
+        run: |
+          status=0
+          $LOREPHONE check . > "$RUNNER_TEMP/check.txt" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/check.txt"
+          { echo '```'; cat "$RUNNER_TEMP/check.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - uses: actions/configure-pages@v6
+        id: pages
+      - name: Pages is off / Pages가 꺼져 있음
+        if: failure() && steps.pages.outcome == 'failure'
+        run: |
+          echo "::error::Settings > Pages > Source를 GitHub Actions로 바꾼 다음 다시 실행하세요."
+          echo "::error::Set Settings > Pages > Source to GitHub Actions, then run this again."
+      - name: Build / 내보내기
+        run: $LOREPHONE build . --out _site --url "${{ steps.pages.outputs.base_url }}/"
+      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/deploy-pages@v5
+        id: deployment
