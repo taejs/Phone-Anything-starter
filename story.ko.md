@@ -22,7 +22,8 @@ picture: images/bus.svg
 // ───── 폰 안에 있던 것 ─────
 
 ## messages
-theme: themes/messages.json
+// 메시지 앱만 다른 색으로 바꾸려면 다음 줄 맨 앞의 //를 지우세요.
+// theme: themes/messages.json
 
 // [2] 전부터 있던 대화입니다. me:는 폰 주인이 보낸 말입니다.
 ### 윤

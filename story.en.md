@@ -22,7 +22,8 @@ picture: images/bus.svg
 // ----- What was already on the phone -----
 
 ## messages
-theme: themes/messages.json
+// To give only Messages other colors, delete the // at the start of the next line.
+// theme: themes/messages.json
 
 // [2] An old chat. me: is the owner of the phone.
 ### June

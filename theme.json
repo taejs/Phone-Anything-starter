@@ -1,12 +1,18 @@
 {
-  "name": "비 갠 저녁",
   "color": {
-    "background": "#e8ecea",
-    "surface": "#f6f8f6",
-    "text": "#1b2a2e",
-    "accent": "#1f5f66",
-    "accentText": "#ffffff"
+    "background": "#ffffff",
+    "surface": "#ffffff",
+    "text": "#000000",
+    "muted": "#6c6c72",
+    "line": "#d1d1d6",
+    "accent": "#0070eb",
+    "accentText": "#ffffff",
+    "bubble": "#0070eb",
+    "bubbleText": "#ffffff"
   },
-  "radius": { "control": 10, "bubble": 16, "card": 4 },
+  "font": {
+    "ui": "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', Pretendard, 'Noto Sans KR', system-ui, sans-serif"
+  },
+  "radius": { "control": 12, "bubble": 18, "card": 12 },
   "space": 8
 }
