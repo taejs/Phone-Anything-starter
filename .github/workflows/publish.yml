@@ -13,7 +13,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 env:
-  LOREPHONE: npx --yes --allow-git=root github:taejs/lorephone
+  PHONE_ANYTHING: npx --yes --allow-git=root github:taejs/Phone-Anything
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -28,7 +28,7 @@ jobs:
       - name: Check the story / 글 파일 검사
         run: |
           status=0
-          $LOREPHONE check . > "$RUNNER_TEMP/check.txt" 2>&1 || status=$?
+          $PHONE_ANYTHING check . > "$RUNNER_TEMP/check.txt" 2>&1 || status=$?
           cat "$RUNNER_TEMP/check.txt"
           { echo '```'; cat "$RUNNER_TEMP/check.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $status
@@ -40,7 +40,7 @@ jobs:
           echo "::error::Settings > Pages > Source를 GitHub Actions로 바꾼 다음 다시 실행하세요."
           echo "::error::Set Settings > Pages > Source to GitHub Actions, then run this again."
       - name: Build / 내보내기
-        run: $LOREPHONE build . --out _site --url "${{ steps.pages.outputs.base_url }}/"
+        run: $PHONE_ANYTHING build . --out _site --url "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v5
       - uses: actions/deploy-pages@v5
         id: deployment
